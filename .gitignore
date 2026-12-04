@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build & generated outputs
+dist/
+build/
+coverage/
+generated/
+.tmp-test-gen/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo

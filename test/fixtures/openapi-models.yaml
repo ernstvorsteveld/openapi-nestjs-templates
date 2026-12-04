@@ -1,0 +1,536 @@
+openapi: 3.0.3
+info:
+  title: NestJS Model Generation Test Fixture
+  version: 1.0.0
+  description: >-
+    Comprehensive OpenAPI 3.0.3 fixture covering all schema shapes required by
+    nestjs-model-generation EARS criteria 1.1 through 1.16.
+paths:
+  /fixtures/scalars:
+    post:
+      operationId: createScalarPrimitives
+      summary: Exercise scalar primitive schemas (1.1-1.6)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScalarPrimitivesModel'
+      responses:
+        '200':
+          description: Scalar primitives payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScalarPrimitivesModel'
+  /fixtures/dates:
+    post:
+      operationId: createDateModel
+      summary: Exercise date and date-time schemas (1.7)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DateModel'
+      responses:
+        '200':
+          description: Date model payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DateModel'
+  /fixtures/enums:
+    post:
+      operationId: createEnumModel
+      summary: Exercise inline and $ref enum schemas (1.8)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnumModel'
+      responses:
+        '200':
+          description: Enum model payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnumModel'
+  /fixtures/nested:
+    post:
+      operationId: createNestedReferenceModel
+      summary: Exercise Nested Model Reference schemas (1.9, 1.16)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NestedReferenceModel'
+      responses:
+        '200':
+          description: Nested reference payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NestedReferenceModel'
+  /fixtures/arrays:
+    post:
+      operationId: createArrayCollectionModel
+      summary: Exercise array schemas of primitives, enums, dates, and nested models (1.10, 1.11, 1.16)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArrayCollectionModel'
+      responses:
+        '200':
+          description: Array collection payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArrayCollectionModel'
+  /fixtures/matrix:
+    post:
+      operationId: createRequiredNullableMatrix
+      summary: Exercise the Required x Nullable 2x2 matrix across all schema types (1.12-1.16)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequiredNullableMatrixModel'
+      responses:
+        '200':
+          description: Required x Nullable matrix payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequiredNullableMatrixModel'
+  /fixtures/shared-status:
+    get:
+      operationId: getSharedStatus
+      summary: Reference standalone $ref enums directly (1.8)
+      responses:
+        '200':
+          description: Shared status enum
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedStatus'
+  /fixtures/priority-level:
+    get:
+      operationId: getPriorityLevel
+      summary: Reference standalone integer $ref enum directly (1.8)
+      responses:
+        '200':
+          description: Priority level enum
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriorityLevel'
+components:
+  schemas:
+    SharedStatus:
+      type: string
+      description: Standalone string enum referenced via $ref
+      enum:
+        - ACTIVE
+        - INACTIVE
+        - PENDING
+
+    PriorityLevel:
+      type: integer
+      description: Standalone integer enum referenced via $ref
+      enum:
+        - 1
+        - 2
+        - 3
+
+    ScalarPrimitivesModel:
+      type: object
+      description: Object schema exercising scalar primitive types and excluded value constraints
+      required:
+        - plainString
+        - constrainedString
+        - emailAddress
+        - externalId
+        - homepageUri
+        - secretPassword
+        - plainInteger
+        - int32Count
+        - int64Total
+        - plainNumber
+        - floatRatio
+        - doubleAmount
+        - isActive
+      properties:
+        plainString:
+          type: string
+          description: Plain string property
+        constrainedString:
+          type: string
+          minLength: 3
+          maxLength: 50
+          pattern: '^[a-zA-Z0-9_-]+$'
+          description: String with value constraints that must not emit Value-Constraint Decorators
+        emailAddress:
+          type: string
+          format: email
+          description: Email-formatted string mapped strictly to @IsString()
+        externalId:
+          type: string
+          format: uuid
+          description: UUID-formatted string mapped strictly to @IsString()
+        homepageUri:
+          type: string
+          format: uri
+          description: URI-formatted string mapped strictly to @IsString()
+        secretPassword:
+          type: string
+          format: password
+          description: Password-formatted string mapped strictly to @IsString()
+        plainInteger:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          description: Unformatted integer with bounds that must not emit Value-Constraint Decorators
+        int32Count:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+        int64Total:
+          type: integer
+          format: int64
+        plainNumber:
+          type: number
+          minimum: 0
+          maximum: 9999.99
+        floatRatio:
+          type: number
+          format: float
+        doubleAmount:
+          type: number
+          format: double
+        isActive:
+          type: boolean
+        readOnlyCode:
+          type: string
+          readOnly: true
+          description: Optional read-only string preserving readonly modifier
+
+    DateModel:
+      type: object
+      description: Object schema exercising date and date-time properties
+      required:
+        - birthDate
+        - createdAt
+      properties:
+        birthDate:
+          type: string
+          format: date
+        createdAt:
+          type: string
+          format: date-time
+
+    EnumModel:
+      type: object
+      description: Object schema exercising inline and $ref enums (string and integer)
+      required:
+        - inlineStringEnum
+        - inlineIntegerEnum
+        - refStringEnum
+        - refIntegerEnum
+      properties:
+        inlineStringEnum:
+          type: string
+          enum:
+            - DRAFT
+            - PUBLISHED
+            - ARCHIVED
+        inlineIntegerEnum:
+          type: integer
+          enum:
+            - 10
+            - 20
+            - 30
+        refStringEnum:
+          $ref: '#/components/schemas/SharedStatus'
+        refIntegerEnum:
+          $ref: '#/components/schemas/PriorityLevel'
+
+    Address:
+      type: object
+      description: Nested object schema representing a postal address
+      required:
+        - street
+        - city
+        - postalCode
+      properties:
+        street:
+          type: string
+        city:
+          type: string
+        postalCode:
+          type: string
+
+    OrderItem:
+      type: object
+      description: Nested object schema representing an order line item
+      required:
+        - sku
+        - quantity
+        - unitPrice
+      properties:
+        sku:
+          type: string
+        quantity:
+          type: integer
+        unitPrice:
+          type: number
+
+    NestedReferenceModel:
+      type: object
+      description: Object schema with Nested Model References
+      required:
+        - orderCode
+        - shippingAddress
+        - primaryItem
+      properties:
+        orderCode:
+          type: string
+        shippingAddress:
+          $ref: '#/components/schemas/Address'
+        primaryItem:
+          $ref: '#/components/schemas/OrderItem'
+
+    ArrayCollectionModel:
+      type: object
+      description: Object schema exercising arrays of primitives, enums, dates, and nested models
+      required:
+        - stringItems
+        - emailStringItems
+        - integerItems
+        - numberItems
+        - booleanItems
+        - inlineEnumItems
+        - refEnumItems
+        - dateItems
+        - dateTimeItems
+        - nestedModelItems
+      properties:
+        stringItems:
+          type: array
+          items:
+            type: string
+        emailStringItems:
+          type: array
+          items:
+            type: string
+            format: email
+            minLength: 5
+        integerItems:
+          type: array
+          items:
+            type: integer
+        numberItems:
+          type: array
+          items:
+            type: number
+        booleanItems:
+          type: array
+          items:
+            type: boolean
+        inlineEnumItems:
+          type: array
+          items:
+            type: string
+            enum:
+              - TAG_A
+              - TAG_B
+              - TAG_C
+        refEnumItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/SharedStatus'
+        dateItems:
+          type: array
+          items:
+            type: string
+            format: date
+        dateTimeItems:
+          type: array
+          items:
+            type: string
+            format: date-time
+        nestedModelItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+
+    RequiredNullableMatrixModel:
+      type: object
+      description: Object schema exercising all 4 cells of Required x Nullable across all OpenAPI schema types
+      required:
+        - reqNonNullString
+        - reqNonNullInt
+        - reqNonNullNumber
+        - reqNonNullBool
+        - reqNonNullDate
+        - reqNonNullDateTime
+        - reqNonNullInlineEnum
+        - reqNonNullRefEnum
+        - reqNonNullNested
+        - reqNonNullArray
+        - reqNullableString
+        - reqNullableInt
+        - reqNullableNumber
+        - reqNullableBool
+        - reqNullableDate
+        - reqNullableDateTime
+        - reqNullableInlineEnum
+        - reqNullableRefEnum
+        - reqNullableNested
+        - reqNullableArray
+      properties:
+        # 1.12: Required + Non-Nullable
+        reqNonNullString:
+          type: string
+        reqNonNullInt:
+          type: integer
+        reqNonNullNumber:
+          type: number
+        reqNonNullBool:
+          type: boolean
+        reqNonNullDate:
+          type: string
+          format: date
+        reqNonNullDateTime:
+          type: string
+          format: date-time
+        reqNonNullInlineEnum:
+          type: string
+          enum:
+            - OPEN
+            - CLOSED
+        reqNonNullRefEnum:
+          $ref: '#/components/schemas/SharedStatus'
+        reqNonNullNested:
+          $ref: '#/components/schemas/Address'
+        reqNonNullArray:
+          type: array
+          items:
+            type: string
+
+        # 1.13: Optional + Non-Nullable
+        optNonNullString:
+          type: string
+        optNonNullInt:
+          type: integer
+        optNonNullNumber:
+          type: number
+        optNonNullBool:
+          type: boolean
+        optNonNullDate:
+          type: string
+          format: date
+        optNonNullDateTime:
+          type: string
+          format: date-time
+        optNonNullInlineEnum:
+          type: string
+          enum:
+            - LOW
+            - HIGH
+        optNonNullRefEnum:
+          $ref: '#/components/schemas/SharedStatus'
+        optNonNullNested:
+          $ref: '#/components/schemas/Address'
+        optNonNullArray:
+          type: array
+          items:
+            type: string
+
+        # 1.14: Required + Nullable
+        reqNullableString:
+          type: string
+          nullable: true
+        reqNullableInt:
+          type: integer
+          nullable: true
+        reqNullableNumber:
+          type: number
+          nullable: true
+        reqNullableBool:
+          type: boolean
+          nullable: true
+        reqNullableDate:
+          type: string
+          format: date
+          nullable: true
+        reqNullableDateTime:
+          type: string
+          format: date-time
+          nullable: true
+        reqNullableInlineEnum:
+          type: string
+          nullable: true
+          enum:
+            - 'YES'
+            - 'NO'
+        reqNullableRefEnum:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/SharedStatus'
+        reqNullableNested:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Address'
+        reqNullableArray:
+          type: array
+          nullable: true
+          items:
+            type: string
+
+        # 1.15: Optional + Nullable
+        optNullableString:
+          type: string
+          nullable: true
+        optNullableInt:
+          type: integer
+          nullable: true
+        optNullableNumber:
+          type: number
+          nullable: true
+        optNullableBool:
+          type: boolean
+          nullable: true
+        optNullableDate:
+          type: string
+          format: date
+          nullable: true
+        optNullableDateTime:
+          type: string
+          format: date-time
+          nullable: true
+        optNullableInlineEnum:
+          type: string
+          nullable: true
+          enum:
+            - ENABLED
+            - DISABLED
+        optNullableRefEnum:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/SharedStatus'
+        optNullableNested:
+          nullable: true
+          allOf:
+            - $ref: '#/components/schemas/Address'
+        optNullableArray:
+          type: array
+          nullable: true
+          items:
+            type: string

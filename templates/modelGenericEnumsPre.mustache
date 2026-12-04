@@ -1,0 +1,51 @@
+{{#hasEnums}}
+{{#vars}}
+{{#isEnum}}
+{{#stringEnums}}
+export enum {{classname}}{{enumName}} {
+{{#allowableValues}}
+{{#enumVars}}
+    {{{name}}} = {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+}
+{{/stringEnums}}
+{{^stringEnums}}
+const {{classname}}{{enumName}}Values = {
+{{#allowableValues}}
+{{#enumVars}}
+    {{{name}}}: {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+} as const;
+{{/stringEnums}}
+{{/isEnum}}
+{{^isEnum}}
+{{#isArray}}
+{{#items}}
+{{#isEnum}}
+{{#stringEnums}}
+export enum {{classname}}{{enumName}} {
+{{#allowableValues}}
+{{#enumVars}}
+    {{{name}}} = {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+}
+{{/stringEnums}}
+{{^stringEnums}}
+const {{classname}}{{enumName}}Values = {
+{{#allowableValues}}
+{{#enumVars}}
+    {{{name}}}: {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+} as const;
+{{/stringEnums}}
+{{/isEnum}}
+{{/items}}
+{{/isArray}}
+{{/isEnum}}
+{{/vars}}
+
+{{/hasEnums}}

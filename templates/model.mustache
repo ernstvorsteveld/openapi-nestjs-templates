@@ -1,0 +1,60 @@
+{{#models}}
+{{#model}}
+{{^isEnum}}
+{{^isAlias}}
+{{^taggedUnions}}
+{{^oneOf}}
+{{#hasVars}}
+import {
+    IsArray,
+    IsBoolean,
+    IsDate,
+    IsEnum,
+    IsInt,
+    IsNumber,
+    IsObject,
+    IsOptional,
+    IsString,
+    ValidateIf,
+    ValidateNested,
+} from 'class-validator';
+import { Type } from 'class-transformer';
+{{/hasVars}}
+{{/oneOf}}
+{{/taggedUnions}}
+{{/isAlias}}
+{{/isEnum}}
+{{#tsImports}}
+import { {{classname}} } from './{{filename}}';
+{{/tsImports}}
+
+{{#description}}
+/**
+ * {{{.}}}
+ */
+{{/description}}
+{{#isEnum}}
+{{>modelEnum}}
+{{/isEnum}}
+{{^isEnum}}
+{{#isAlias}}
+{{>modelAlias}}
+{{/isAlias}}
+{{^isAlias}}
+{{#taggedUnions}}
+{{>modelTaggedUnion}}
+{{/taggedUnions}}
+{{^taggedUnions}}
+{{#oneOf}}
+{{#-first}}
+{{>modelOneOf}}
+{{/-first}}
+{{/oneOf}}
+{{^oneOf}}
+{{>modelGeneric}}
+{{/oneOf}}
+{{/taggedUnions}}
+{{/isAlias}}
+{{/isEnum}}
+{{/model}}
+{{/models}}

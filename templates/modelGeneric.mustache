@@ -1,0 +1,21 @@
+{{>modelGenericEnumsPre}}export class {{classname}}{{#parent}} extends {{{parent}}}{{/parent}} { {{>modelGenericAdditionalProperties}}
+{{#vars}}
+    {{#description}}
+    /**
+     * {{{.}}}
+    {{#deprecated}}
+     * @deprecated
+    {{/deprecated}}
+     */
+    {{/description}}
+    {{^description}}
+    {{#deprecated}}
+    /**
+     * @deprecated
+     */
+    {{/deprecated}}
+    {{/description}}
+{{>modelPropertyDecorators}}    {{#isReadOnly}}readonly {{/isReadOnly}}{{#modelPropertyNamingOriginal}}{{#hasSanitizedName}}'{{{baseName}}}'{{/hasSanitizedName}}{{^hasSanitizedName}}{{{name}}}{{/hasSanitizedName}}{{/modelPropertyNamingOriginal}}{{^modelPropertyNamingOriginal}}{{{name}}}{{/modelPropertyNamingOriginal}}{{#required}}!{{/required}}{{^required}}?{{/required}}: {{>modelPropertyType}};
+{{/vars}}
+}
+{{>modelGenericEnums}}
